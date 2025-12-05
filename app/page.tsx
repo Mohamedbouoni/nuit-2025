@@ -2,50 +2,22 @@
 
 import Navbar from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { Cpu, Globe, Recycle } from "lucide-react";
+import { Cpu, Globe, Recycle, ChevronDown } from "lucide-react";
 import { DotScreenShader } from "@/components/ui/dot-shader-background";
-import { ContainerScroll } from "@/components/ui/container-scroll-animation";
-import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 
 export default function Home() {
   return (
     <>
-      {/* SCROLL EXPANSION HERO - AT THE VERY TOP */}
-      <ScrollExpandMedia
-        mediaType="image"
-        mediaSrc="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1280&auto=format&fit=crop"
-        bgImageSrc="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1920&auto=format&fit=crop"
-        title="Village de la Résistance Numérique"
-        date="LA NUIT DE L'INFO 2025"
-        scrollToExpand="Scroll pour découvrir NIRD"
-        textBlend
-      >
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
-            Libérez votre école des GAFAM
-          </h2>
-          <p className="text-lg md:text-xl text-slate-700 dark:text-slate-300">
-            NIRD (Numérique Inclusif, Responsable, Durable) est un mouvement qui aide les écoles à adopter des solutions numériques libres, économiques et écologiques.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-            <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl p-6">
-              <div className="text-4xl mb-2">🎯</div>
-              <div className="text-2xl font-bold text-emerald-600">Inclusion</div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">Logiciels libres gratuits pour tous</div>
-            </div>
-            <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl p-6">
-              <div className="text-4xl mb-2">⚖️</div>
-              <div className="text-2xl font-bold text-emerald-600">Responsabilité</div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">Données protégées en France</div>
-            </div>
-            <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl p-6">
-              <div className="text-4xl mb-2">🌱</div>
-              <div className="text-2xl font-bold text-emerald-600">Durabilité</div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">30kg déchets évités par PC</div>
-            </div>
-          </div>
-        </div>
-      </ScrollExpandMedia>
+      {/* FULL SCREEN GAME HERO */}
+      <div className="relative w-full h-screen bg-black overflow-hidden">
+        <iframe
+          src="/game/index.html"
+          className="w-full h-full border-0"
+          title="NIRD Educational Game - Interactive Globe"
+          allow="fullscreen"
+        />
+
+      </div>
 
       {/* MAIN CONTENT SECTION */}
       <main className="min-h-screen flex flex-col items-center bg-slate-50 text-slate-900 selection:bg-emerald-200 selection:text-emerald-900 overflow-hidden relative">
@@ -62,11 +34,20 @@ export default function Home() {
         <div className="flex-1 w-full flex flex-col gap-20 items-center z-10 relative">
           <Navbar />
 
-          <div className="w-full max-w-6xl px-4 flex flex-col items-center gap-16">
+          <div className="w-full max-w-6xl px-4 flex flex-col items-center gap-16 pt-24">
+
+            <div className="max-w-4xl mx-auto text-center space-y-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
+                Libérez votre école des GAFAM
+              </h2>
+              <p className="text-lg md:text-xl text-slate-700 dark:text-slate-300">
+                NIRD (Numérique Inclusif, Responsable, Durable) est un mouvement qui aide les écoles à adopter des solutions numériques libres, économiques et écologiques.
+              </p>
+            </div>
 
             {/* FEATURES GRID */}
             <motion.div
-              className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-12"
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-8"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -103,51 +84,6 @@ export default function Home() {
               </div>
             </div>
 
-          </div>
-
-          {/* SCROLL ANIMATION SECTION - NIRD Showcase */}
-          <div className="w-full">
-            <ContainerScroll
-              titleComponent={
-                <>
-                  <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-                    Découvrez NIRD en action
-                  </h2>
-                  <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">
-                    Les écoles NIRD transforment l'éducation numérique avec des solutions libres et durables
-                  </p>
-                </>
-              }
-            >
-              <div className="h-full w-full bg-gradient-to-br from-emerald-50 to-cyan-50 rounded-2xl p-8 flex flex-col items-center justify-center gap-6">
-                <div className="text-center space-y-4">
-                  <h3 className="text-3xl md:text-4xl font-bold text-slate-900">
-                    🎓 19 Écoles Pionnières
-                  </h3>
-                  <p className="text-lg text-slate-700 max-w-xl">
-                    De Bruay à la Polynésie, les écoles NIRD prouvent qu'un numérique libre, responsable et durable est possible.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mt-8">
-                  <div className="bg-white/80 backdrop-blur-sm rounded-xl p-6 text-center">
-                    <div className="text-4xl mb-2">💰</div>
-                    <div className="text-2xl font-bold text-emerald-600">80 000€</div>
-                    <div className="text-sm text-slate-600">Économies par école/an</div>
-                  </div>
-                  <div className="bg-white/80 backdrop-blur-sm rounded-xl p-6 text-center">
-                    <div className="text-4xl mb-2">🌱</div>
-                    <div className="text-2xl font-bold text-emerald-600">30kg</div>
-                    <div className="text-sm text-slate-600">Déchets évités par PC</div>
-                  </div>
-                  <div className="bg-white/80 backdrop-blur-sm rounded-xl p-6 text-center">
-                    <div className="text-4xl mb-2">🔒</div>
-                    <div className="text-2xl font-bold text-emerald-600">100%</div>
-                    <div className="text-sm text-slate-600">Données en France</div>
-                  </div>
-                </div>
-              </div>
-            </ContainerScroll>
           </div>
 
           {/* FOOTER */}
